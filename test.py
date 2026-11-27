@@ -1,21 +1,25 @@
-with open ('ZeroToOne.txt', 'r', encoding='utf-8') as f:
-    text1=f.read()
+with open('text.txt', 'r', encoding='utf-8') as f:
+    text = f.read()
 
-with open ('Standford.txt', 'r', encoding='utf-8') as f:
-    text2=f.read()
+def main():
+    thousand_char()
 
-with open ('PeterThiel.txt', 'r', encoding='utf-8') as f:
-    text3=f.read()
+def len_dataset():
+    print(f"Length of Dataset characters: {len(text)}")
 
-text = text3+text2+text1
-#print(f"Length of Dataset characters: {len(text)}")
+def thousand_char():
+    print(text[:1000])
 
-#print(text[:1000])
+def chars():
+    chars = sorted(list(set(text)))
+    vocab_len = len(chars)
+    print(chars)
+    return chars
 
-chars = sorted(list(set(text)))
-vocab_len = len(chars)
-print(chars)
-# def main();
-#     len_text()
+# def mapping_chars():
+#     chri = {chr:i for i,chr in enumerate(chars())}
+#     ichr = {i:chr for chr,i in enumerate(chars())}
+#     encode = lambda c: [chri[i] for i in c]
+#     decode = lambda c: ''.join([ichr[i] for i in c])
 
-# main()
+main()
