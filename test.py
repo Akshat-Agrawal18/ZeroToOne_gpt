@@ -1,4 +1,5 @@
 import sys
+import torch
 
 reconfigure = getattr(sys.stdout, "reconfigure", None)
 
