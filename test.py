@@ -9,9 +9,6 @@ if callable(reconfigure):
 with open('text.txt', 'r', encoding='utf-8') as f:
     text = f.read()
 
-def main():
-    enc_dec()
-
 def len_dataset():
     print(f"Length of Dataset characters: {len(text)}")
 
@@ -36,4 +33,29 @@ def enc_dec():
     print(encode("Hello World!"))
     print(decode(encode("Hello World!")))
 
+data = torch.tensor(encode(text), dtype=torch.long)
+
+def tensor():
+    print(data.shape, data.dtype)
+    print(data[:10])
+
+#training data and validation data
+
+n = int(0.9*len(data))
+train = data[:n]
+valid = data[n:]
+
+block_size = 5
+train[:block_size+1]
+
+x = train[:block_size]
+y = train[1:block_size+1]
+for t in range(block_size):
+    context = x[:t+1]
+    target = y[t]
+    print(f"input: {context} and target: {target}")
+
+
+def main():
+    pass
 main()
