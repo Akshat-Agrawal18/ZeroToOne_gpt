@@ -45,16 +45,28 @@ n = int(0.9*len(data))
 train = data[:n]
 valid = data[n:]
 
-block_size = 5
+block_size = 8
 train[:block_size+1]
 
 x = train[:block_size]
 y = train[1:block_size+1]
+
 for t in range(block_size):
     context = x[:t+1]
     target = y[t]
-    print(f"input: {context} and target: {target}")
+    #print(f"input: {context} and target: {target}")
 
+torch.manual_seed(1337)
+
+batch_size = 4
+block_size = 8
+
+def get_batch(split):
+    data = train if split == 'train' else valid
+    ix = torch.randint(len(data)-block_size,(batch_size,))
+    x = torch.stack([data[i:i+block_size] for i in ix])
+    y = torch.stack([data[i+1:i+block_size+1] for i in ix])
+    return x, y
 
 def main():
     pass

@@ -29,3 +29,4 @@ htmlcov/
 .env
 .env.*
 !.env.example
+t1.py
