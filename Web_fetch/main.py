@@ -5,5 +5,7 @@ url = "https://www.amazon.com/s?k=beauty+and+personal+care&rh=n%3A3760911&s=beau
 headers ={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
 
 resp = httpx.get(url, headers=headers)
+html = LexborHTMLParser(resp.text)
 
-print(resp)
+def get_title():
+    print(html.css_first("title"))
