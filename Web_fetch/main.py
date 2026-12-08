@@ -26,3 +26,6 @@ def get_title():
 
 products = html.css('ol.row li')
 # print(products)
+for product in products:
+    print(type(product.css_first(".product_pod").text()))
+# print(type(products))
